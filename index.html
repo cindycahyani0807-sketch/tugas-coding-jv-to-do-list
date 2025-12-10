@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To Do List</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 28px;
+    }
+
+    #container {
+      max-width: 450px;
+      width: 100%;
+      margin: auto;
+      background: rgb(190, 15, 181);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    input {
+      width: 70%;
+      padding: 10px;
+      border: 1px solid #e42222;
+      border-radius: 5px;
+    }
+
+    button {
+      padding: 10px 16px;
+      background: #3498db;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    ul {
+      margin-top: 20px;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      background: #e8e8e8;
+      padding: 12px;
+      border-radius: 5px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+    }
+
+    .delete {
+      background: red;
+      padding: 6px 12px;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    /* Responsif */
+    @media (max-width: 600px) {
+      h1 { font-size: 22px; }
+      input { width: 63%; padding: 8px; }
+      button { padding: 8px 12px; }
+      li { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>To Do List</h1>
+
+  <div id="container">
+    <input id="taskInput" type="text" placeholder="Tulis tugas...">
+    <button onclick="addTask()">Add</button>
+
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    function addTask() {
+      const input = document.getElementById("taskInput");
+      const list = document.getElementById("taskList");
+
+      if (input.value === "") {
+        alert("Tugas tidak boleh kosong!");
+        return;
+      }
+
+      const li = document.createElement("li");
+      li.textContent = input.value;
+
+      const del = document.createElement("button");
+      del.textContent = "Delete";
+      del.className = "delete";
+
+      del.onclick = function () {
+        list.removeChild(li);
+      };
+
+      li.appendChild(del);
+      list.appendChild(li);
+
+      input.value = "";
+    }
+  </script>
+
+</body>
+</html>
